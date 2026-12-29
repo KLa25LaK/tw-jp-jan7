@@ -1,0 +1,3062 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>主持人控制台｜台日交流破冰＆搶答</title>
+  <style>
+:root {
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --surface-alt: #f6f3ee;
+  --text: #1b2234;
+  --muted: #5f6b84;
+  --border: #e7e1d8;
+  --primary: #ff4f5a;
+  --primary-dark: #d93640;
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --emerald: #10b981;
+  --emerald-dark: #059669;
+  --amber: #f59e0b;
+  --amber-soft: #fef3c7;
+  --jp-bg: #fff1f2;
+  --jp-text: #be123c;
+  --tw-bg: #eff6ff;
+  --tw-text: #1d4ed8;
+  --shadow: 0 10px 30px rgba(27, 34, 52, 0.08);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Hiragino Sans", "Yu Gothic", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---- Topbar ---- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 250, 243, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---- Containers & Cards ---- */
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 20px 18px 60px;
+}
+
+.container-narrow {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 18px 16px 70px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+.card-title {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 18px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+  font-family: inherit;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #ff7058);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(255, 79, 90, 0.28);
+}
+
+.btn-blue {
+  background: linear-gradient(135deg, var(--blue), #3b82f6);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+}
+
+.btn-emerald {
+  background: linear-gradient(135deg, var(--emerald), #14b8a6);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+}
+
+.btn-amber {
+  background: linear-gradient(135deg, #f59e0b, #fb923c);
+  color: #fff;
+}
+
+.btn-ghost {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.84rem;
+  border-radius: 9px;
+}
+
+.btn-lg {
+  padding: 15px 24px;
+  font-size: 1.08rem;
+  border-radius: 15px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---- Inputs ---- */
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+input[type="text"],
+input[type="url"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  font-size: 0.98rem;
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+/* ---- Badges ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.badge-tw {
+  background: var(--tw-bg);
+  color: var(--tw-text);
+}
+
+.badge-jp {
+  background: var(--jp-bg);
+  color: var(--jp-text);
+}
+
+.badge-amber {
+  background: var(--amber-soft);
+  color: #b45309;
+}
+
+.badge-emerald {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.badge-red {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* ---- Stepper ---- */
+.stepper {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 18px;
+}
+
+.step-pill {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.step-pill.active {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+}
+
+/* ---- Grids ---- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 820px) {
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Landing Page ---- */
+.hero {
+  text-align: center;
+  padding: 34px 20px 24px;
+}
+
+.hero h1 {
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+
+.role-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.role-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 22px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.role-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.role-icon {
+  font-size: 3rem;
+}
+
+/* ---- Breakout Room Cards ---- */
+.room-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.room-card.highlight {
+  border-color: var(--blue);
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 55%);
+}
+
+.member-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.member-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.member-chip.is-me {
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+
+/* ---- Timer ---- */
+.timer-display {
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.timer-display.urgent {
+  color: var(--primary);
+  animation: pulse 0.9s infinite;
+}
+
+/* ---- Quiz Stage & Roulette ---- */
+.quiz-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 460px) 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .quiz-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.roulette-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.roulette-pointer {
+  width: 0;
+  height: 0;
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-top: 28px solid var(--text);
+  margin-bottom: -10px;
+  z-index: 5;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2));
+}
+
+canvas#rouletteCanvas {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  display: block;
+}
+
+.question-spotlight {
+  background: linear-gradient(135deg, #1e2436, #2b3552);
+  color: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.question-spotlight .q-text {
+  font-size: clamp(1.3rem, 2.8vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.45;
+  margin: 10px 0;
+}
+
+.buzzer-banner {
+  border-radius: 16px;
+  padding: 18px 20px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+
+.buzzer-banner.open {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 2px solid #f87171;
+  animation: pulse 1s infinite;
+}
+
+.buzzer-banner.winner {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+  border: 2px solid #f59e0b;
+  font-size: 1.35rem;
+}
+
+.buzzer-banner.revealed {
+  background: #d1fae5;
+  color: #065f46;
+  border: 2px solid #10b981;
+}
+
+/* ---- Giant Tactile Mobile Buzzer ---- */
+.buzzer-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 0 8px;
+}
+
+.giant-buzzer {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 8px solid #fff;
+  background: radial-gradient(circle at 35% 30%, #ff7a82, #ef233c 65%, #b91c1c 100%);
+  color: #fff;
+  font-size: 1.65rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow:
+    0 14px 0 #991b1b,
+    0 20px 35px rgba(239, 35, 60, 0.45);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.giant-buzzer:active:not(:disabled) {
+  transform: translateY(10px);
+  box-shadow:
+    0 4px 0 #991b1b,
+    0 8px 18px rgba(239, 35, 60, 0.35);
+}
+
+.giant-buzzer.ready {
+  animation: buzzerGlow 1.1s infinite;
+}
+
+.giant-buzzer:disabled {
+  background: radial-gradient(circle at 35% 30%, #cbd5e1, #94a3b8 70%, #64748b 100%);
+  box-shadow: 0 10px 0 #475569;
+  cursor: not-allowed;
+  animation: none;
+}
+
+/* ---- Name Option Buttons (Multi-select supported) ---- */
+.name-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.name-btn {
+  padding: 12px 10px;
+  border-radius: 13px;
+  border: 2px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.12s ease;
+  font-family: inherit;
+}
+
+.name-btn.selected {
+  border-color: var(--blue);
+  background: #eff6ff;
+  color: var(--blue-dark);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.name-btn.correct {
+  border-color: var(--emerald);
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.name-btn.wrong {
+  border-color: #f87171;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ---- Questions list & Merge UI ---- */
+.q-item {
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 15px;
+  margin-bottom: 10px;
+  background: #fff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.q-item.selected-merge {
+  border-color: var(--amber);
+  background: #fffbeb;
+}
+
+.q-item.used {
+  opacity: 0.55;
+  background: var(--surface-alt);
+}
+
+/* ---- Scoreboard ---- */
+.score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.score-row.top1 { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+.score-row.top2 { background: #f1f5f9; }
+.score-row.top3 { background: #ffedd5; }
+
+.rank-num {
+  width: 30px;
+  font-weight: 900;
+  color: var(--muted);
+}
+
+.score-pts {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--blue-dark);
+}
+
+/* ---- Toast ---- */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(90px);
+  background: var(--text);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  z-index: 100;
+  transition: transform 0.22s ease;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---- Country Toggle ---- */
+.country-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.country-option {
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.15s ease;
+}
+
+.country-option.active-tw {
+  border-color: var(--blue);
+  background: var(--tw-bg);
+  color: var(--tw-text);
+}
+
+.country-option.active-jp {
+  border-color: var(--primary);
+  background: var(--jp-bg);
+  color: var(--jp-text);
+}
+
+/* ---- Helpers ---- */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes buzzerGlow {
+  0%, 100% { box-shadow: 0 14px 0 #991b1b, 0 0 0 0 rgba(255, 79, 90, 0.55); }
+  50% { box-shadow: 0 14px 0 #991b1b, 0 0 0 18px rgba(255, 79, 90, 0); }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      🖥️ <span id="hostEventTitle">台日交流破冰＆搶答派對</span>
+      <span id="connStatusPill" class="badge badge-amber" style="font-size:0.75rem;">檢查連線…</span>
+    </div>
+    <div class="topbar-actions">
+      <a href="./player.html" target="_blank" class="btn btn-ghost btn-sm">📱 開啟參與者畫面</a>
+      <button id="soundBtn" class="btn btn-ghost btn-sm">🔊 音效開</button>
+      <button id="demoBtn" class="btn btn-amber btn-sm">⚡ 載入 15 人示範資料</button>
+      <button id="resetAllBtn" class="btn btn-danger btn-sm">🗑️ 全部重置</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="localModeNotice" class="hidden" style="background:#fffbeb; border:1.5px solid #f59e0b; color:#92400e; padding:10px 14px; border-radius:12px; margin-bottom:14px; font-size:0.9rem; font-weight:700;">
+      🧪 目前為「本機多視窗預覽模式」（尚未填入 <code>firebase-config.js</code>）。你可以在同一個瀏覽器開「參與者畫面」直接測試全部功能；正式上線讓台日手機連線前，請照 <code>README.md</code> 填入 Firebase 設定！
+    </div>
+
+    <!-- 5-step stage navigation -->
+    <nav class="stepper" id="stageStepper">
+      <button class="step-pill" data-stage="lobby">① 房間與名單</button>
+      <button class="step-pill" data-stage="breakout">② 6輪分組＆計時</button>
+      <button class="step-pill" data-stage="collect">③ 收集＆合併題目</button>
+      <button class="step-pill" data-stage="quiz">④ 俄羅斯輪盤搶答</button>
+      <button class="step-pill" data-stage="finished">⑤ 最終排行榜</button>
+    </nav>
+
+    <!-- ============ STAGE 1: LOBBY & SETUP ============ -->
+    <section id="stage-lobby" class="stage-section">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">🔗 Google Meet 連結設定 <span class="badge badge-amber">共 5 個小房間 + 1 個大房間</span></h2>
+          <p class="muted" style="margin-top:0;">
+            第 1～5 輪使用 Room 1～5，第 6 輪（同母語補齊）重複使用 Room 1～3。貼上後，所有參與者手機上會自動出現「一鍵進房按鈕」（點了會自動切換分頁防回音）！
+          </p>
+          <div class="field">
+            <label>活動標題</label>
+            <input type="text" id="inputEventTitle" placeholder="台日交流破冰＆搶答派對 🇹🇼🤝🇯🇵" />
+          </div>
+          <div class="field">
+            <label>🏠 大房間（Main Meet 連結，最後搶答用）</label>
+            <input type="url" id="linkMain" placeholder="https://meet.google.com/xxx-xxxx-xxx" />
+          </div>
+          <div class="grid-2" style="gap:10px;">
+            <div class="field"><label>小房間 1 (Room 1)</label><input type="url" id="linkRoom1" placeholder="https://meet.google.com/..." /></div>
+            <div class="field"><label>小房間 2 (Room 2)</label><input type="url" id="linkRoom2" placeholder="https://meet.google.com/..." /></div>
+            <div class="field"><label>小房間 3 (Room 3)</label><input type="url" id="linkRoom3" placeholder="https://meet.google.com/..." /></div>
+            <div class="field"><label>小房間 4 (Room 4)</label><input type="url" id="linkRoom4" placeholder="https://meet.google.com/..." /></div>
+            <div class="field"><label>小房間 5 (Room 5)</label><input type="url" id="linkRoom5" placeholder="https://meet.google.com/..." /></div>
+          </div>
+          <button id="saveLinksBtn" class="btn btn-blue btn-block">💾 儲存 Meet 連結設定</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>👥 參與者名單</span>
+            <div class="row">
+              <span class="badge badge-tw" id="countTw">🇹🇼 台灣 0</span>
+              <span class="badge badge-jp" id="countJp">🇯🇵 日本 0</span>
+            </div>
+          </div>
+
+          <div style="background:var(--surface-alt); padding:12px; border-radius:12px; margin-bottom:14px;">
+            <div class="muted" style="font-size:0.83rem; margin-bottom:4px;">📱 參與者手機加入網址（複製傳到 Google Meet 聊天室）：</div>
+            <div class="row">
+              <input type="text" id="joinUrlBox" readonly style="flex:1; font-size:0.88rem; padding:8px 10px;" />
+              <button id="copyJoinUrlBtn" class="btn btn-ghost btn-sm">複製網址</button>
+            </div>
+          </div>
+
+          <!-- Quick add player manually -->
+          <div class="row" style="margin-bottom:14px;">
+            <input type="text" id="manualName" placeholder="主持人代加參與者名字…" style="flex:1;" />
+            <select id="manualCountry" style="width:120px;">
+              <option value="TW">🇹🇼 台灣</option>
+              <option value="JP">🇯🇵 日本</option>
+            </select>
+            <button id="manualAddBtn" class="btn btn-ghost">＋ 新增</button>
+          </div>
+
+          <div id="lobbyPlayerList" class="member-list" style="margin-bottom:18px; min-height:60px;"></div>
+
+          <button id="startBreakoutBtn" class="btn btn-primary btn-lg btn-block">
+            🚀 自動排 6 輪零重複分組並開始破冰！
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STAGE 2: BREAKOUT ROUNDS ============ -->
+    <section id="stage-breakout" class="stage-section hidden">
+      <div class="card">
+        <div class="between" style="margin-bottom:14px;">
+          <div>
+            <div class="row">
+              <h2 style="margin:0;" id="roundHeading">第 1 輪分組</h2>
+              <span class="badge badge-emerald" id="scheduleModeBadge">完美零重複模式</span>
+            </div>
+            <p class="muted" id="roundSubtitle" style="margin:4px 0 0;">每組 2 位台灣人 + 1 位日本人，分享 2 件關於自己的事（1 真 1 假）讓大家猜！</p>
+          </div>
+
+          <div style="text-align:right;">
+            <div class="timer-display" id="hostTimerDisplay">06:00</div>
+            <div class="row" style="justify-content:flex-end; margin-top:6px;">
+              <button id="timerStartBtn" class="btn btn-emerald btn-sm">▶ 開始倒數</button>
+              <button id="timerPauseBtn" class="btn btn-ghost btn-sm">⏸ 暫停</button>
+              <button class="btn btn-ghost btn-sm preset-timer" data-sec="360">6分</button>
+              <button class="btn btn-ghost btn-sm preset-timer" data-sec="480">8分</button>
+              <button class="btn btn-ghost btn-sm preset-timer" data-sec="720">12分</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="between" style="margin-bottom:14px;">
+          <div class="row" id="roundTabs"></div>
+          <div class="row">
+            <span class="badge badge-emerald" id="enteredProgressBadge">已點進房：0 / 0 人</span>
+            <label style="display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:0.88rem; cursor:pointer; background:var(--surface-alt); padding:7px 12px; border-radius:10px; border:1px solid var(--border);">
+              <input type="checkbox" id="autoAdvanceToggle" checked style="width:16px; height:16px; cursor:pointer;" />
+              🤖 自動倒數換輪（免手動按）
+            </label>
+          </div>
+        </div>
+
+        <div id="breakoutRoomsGrid" class="grid-5" style="margin-bottom:18px;"></div>
+
+        <div class="between">
+          <button id="reshuffleBtn" class="btn btn-ghost">🔀 重新隨機配對</button>
+          <div class="row">
+            <button id="nextRoundBtn" class="btn btn-blue">下一輪 ➡️</button>
+            <button id="goCollectBtn" class="btn btn-primary">全部聊完！回大房間收集題目 ✍️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STAGE 3: COLLECT & MERGE QUESTIONS ============ -->
+    <section id="stage-collect" class="stage-section hidden">
+      <div class="card">
+        <div class="between" style="margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;">✍️ 題目收集＆重複題目合併</h2>
+            <p class="muted" style="margin:4px 0 0;">
+              大家寫完題目送出後會即時出現在下方。完全一樣的題目會<strong>自動合併</strong>成複數答案；如果有「意思一樣但字不同」的題目，勾選它們就能一鍵合併！
+            </p>
+          </div>
+          <span class="badge badge-blue" id="questionCountBadge" style="font-size:1rem; padding:8px 14px;">已收 0 題</span>
+        </div>
+
+        <div id="missingSubmitters" class="muted" style="margin-bottom:14px; font-size:0.9rem;"></div>
+
+        <!-- Merge Bar -->
+        <div id="mergeBar" class="hidden" style="background:#fffbeb; border:2px solid #f59e0b; border-radius:14px; padding:14px; margin-bottom:14px;">
+          <div class="between" style="margin-bottom:8px;">
+            <strong id="mergeCountLabel">已勾選 2 題準備合併（答案人名會自動合併在一起）</strong>
+            <button id="clearMergeBtn" class="btn btn-ghost btn-sm">取消勾選</button>
+          </div>
+          <div class="row">
+            <input type="text" id="mergeTextInput" placeholder="輸入合併後的題目文字…" style="flex:1;" />
+            <button id="confirmMergeBtn" class="btn btn-amber">🔗 合併成同一題</button>
+          </div>
+        </div>
+
+        <div id="questionsList" style="margin-bottom:18px;"></div>
+
+        <div class="between">
+          <div class="muted">最多從俄羅斯輪盤抽出 15 題</div>
+          <button id="goQuizBtn" class="btn btn-primary btn-lg">🎡 題目 OK！前往俄羅斯輪盤搶答！</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STAGE 4: ROULETTE & BUZZER QUIZ ============ -->
+    <section id="stage-quiz" class="stage-section hidden">
+      <div class="quiz-layout">
+        <!-- Left: Roulette Wheel -->
+        <div class="card" style="text-align:center;">
+          <div class="between" style="margin-bottom:10px;">
+            <strong>🎡 俄羅斯輪盤抽題</strong>
+            <span class="badge badge-amber" id="quizProgressBadge">已完成 0 / 15 題</span>
+          </div>
+          <div class="roulette-wrap">
+            <div class="roulette-pointer"></div>
+            <canvas id="rouletteCanvas" width="460" height="460"></canvas>
+          </div>
+          <div style="margin-top:16px; display:flex; flex-direction:column; gap:10px;">
+            <button id="spinBtn" class="btn btn-primary btn-lg btn-block">
+              🎰 轉動俄羅斯輪盤（停下後自動開放搶答）
+            </button>
+            <div class="row" style="justify-content:center;">
+              <button id="finishQuizBtn" class="btn btn-ghost btn-sm">🏆 結束並看最終排行</button>
+              <button id="resetQuizBtn" class="btn btn-ghost btn-sm">🔄 重置搶答分數</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Question, Buzzer Status, Judge Controls, Live Scoreboard -->
+        <div>
+          <div class="question-spotlight" id="hostQuestionBox">
+            <div class="row" style="justify-content:center; margin-bottom:6px;">
+              <span class="badge badge-amber" id="hostQuestionOrder">準備開始</span>
+              <span class="badge badge-red hidden" id="hostMultiAnswerBadge">⚠️ 本題共有 2 位答案！</span>
+            </div>
+            <div class="q-text" id="hostQuestionText">按下左側「轉動俄羅斯輪盤」抽出題目！</div>
+          </div>
+
+          <div id="hostBuzzerBanner" class="buzzer-banner hidden"></div>
+
+          <!-- Host judging controls -->
+          <div id="hostJudgeCard" class="card hidden">
+            <div class="between" style="margin-bottom:10px;">
+              <strong>⚖️ 主持人判定面板</strong>
+              <div class="row">
+                <span class="badge badge-blue" id="buttonAnswerProgress">手機按鈕作答：0 人</span>
+                <button id="peekAnswerBtn" class="btn btn-ghost btn-sm">👁️ 偷看答案</button>
+              </div>
+            </div>
+            <div id="peekAnswerBox" class="hidden" style="background:var(--surface-alt); padding:10px 14px; border-radius:10px; margin-bottom:12px; font-weight:700;"></div>
+
+            <div id="judgeWithWinnerControls" class="row hidden">
+              <button id="judgeCorrectBtn" class="btn btn-emerald btn-lg" style="flex:1;">✅ 搶鈴者答對（+2分）並公布</button>
+              <button id="judgeWrongBtn" class="btn btn-danger btn-lg" style="flex:1;">❌ 搶鈴者答錯（0分）並公布</button>
+              <button id="reopenBuzzBtn" class="btn btn-amber">🔄 答錯重搶</button>
+            </div>
+
+            <div id="judgeNoWinnerControls" class="row hidden">
+              <button id="revealNoBuzzBtn" class="btn btn-blue btn-block">📣 無人搶鈴／直接公布解答並結算手機按鈕</button>
+            </div>
+          </div>
+
+          <!-- Revealed Result -->
+          <div id="hostRevealCard" class="card hidden" style="border:2px solid var(--emerald); background:#f0fdf4;">
+            <h3 style="margin:0 0 8px; color:#065f46;">🎉 本題正確答案</h3>
+            <div id="hostRevealNames" class="member-list" style="margin-bottom:12px;"></div>
+            <div id="hostRevealDeltas" class="muted"></div>
+          </div>
+
+          <!-- Mini live scoreboard -->
+          <div class="card">
+            <div class="card-title">
+              <span>📊 即時積分榜</span>
+              <span class="muted" style="font-size:0.84rem;">搶鈴答對 +2｜手機按鈕答對 +1</span>
+            </div>
+            <div id="hostMiniScoreboard"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STAGE 5: FINISHED PODIUM ============ -->
+    <section id="stage-finished" class="stage-section hidden">
+      <div class="card" style="text-align:center;">
+        <h1 style="margin:0 0 6px;">🏆 活動圓滿結束！最終排行榜</h1>
+        <p class="muted" style="margin-top:0;">恭喜大家更加認識彼此，期待 3 月見面！🇹🇼🤝🇯🇵</p>
+        <div id="finalScoreboard" style="max-width:640px; margin:20px auto 0; text-align:left;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Firebase v10 Compat SDK (Official Google CDN) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+  <script>
+/**
+ * 🔥 Firebase 設定檔（已綁定 lara-party-games 新加坡即時資料庫）
+ */
+window.FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyBjOJvR7P_XjJ8-86lR6jo55yqfoJZzlvM',
+  authDomain: 'lara-party-games.firebaseapp.com',
+  databaseURL: 'https://lara-party-games-default-rtdb.asia-southeast1.firebasedatabase.app',
+  projectId: 'lara-party-games',
+  storageBucket: 'lara-party-games.firebasestorage.app',
+  messagingSenderId: '405327337990',
+  appId: '1:405327337990:web:ac37136d51d1037c1ac187',
+};
+
+/**
+ * 房間資料庫路徑前綴（以後用同一個 Firebase 專案辦別場活動時，只要改這行就能開全新一場！）
+ */
+window.EVENT_ROOM_KEY = 'twjp_jan7_2027';
+
+</script>
+  <script>
+/**
+ * Zero-repeat 6-round pairing engine (works in both Browser & Node.js tests).
+ *
+ * For 5 JP + 10 TW (or any odd N JP + 2N TW):
+ * - Rounds 1..N: N rooms of 3 (1 JP + 1 TW-Red + 1 TW-Blue), 0 repeats.
+ * - Round N+1: 3 rooms of N (All TW-Red in Room 1, All TW-Blue in Room 2, All JP in Room 3).
+ * - Guarantees 100% of all pairs meet EXACTLY ONCE with ZERO repeats!
+ *
+ * Fallback for any other headcount: greedy minimum-overlap cross rounds + same-team catch-up.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.Pairing = factory();
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
+  function shuffle(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function pairKey(a, b) {
+    return a < b ? `${a}|${b}` : `${b}|${a}`;
+  }
+
+  function normalizeQuestionText(text) {
+    return String(text || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[\s\u3000]+/g, '')
+      .replace(/[？?！!。．.、,，~～「」『』"'（）()]/g, '');
+  }
+
+  function generateSchedule(players, options = {}) {
+    const { randomize = true } = options;
+    const jpRaw = players.filter((p) => p.country === 'JP');
+    const twRaw = players.filter((p) => p.country === 'TW');
+
+    const jp = randomize ? shuffle(jpRaw) : [...jpRaw];
+    const tw = randomize ? shuffle(twRaw) : [...twRaw];
+
+    const N = jp.length;
+    const isPerfectOdd2to1 = N >= 3 && N % 2 === 1 && tw.length === 2 * N;
+
+    if (isPerfectOdd2to1) {
+      const red = tw.slice(0, N);
+      const blue = tw.slice(N, 2 * N);
+      const rounds = [];
+
+      for (let r = 0; r < N; r++) {
+        const rooms = [];
+        for (let t = 0; t < N; t++) {
+          const jpMember = jp[t];
+          const redIdx = (t - r + N) % N;
+          const blueIdx = (t - 2 * r + 2 * N) % N;
+          rooms.push({
+            roomNumber: t + 1,
+            labelZh: `第 ${t + 1} 小房間`,
+            labelJa: `ルーム ${t + 1}`,
+            memberIds: [jpMember.id, red[redIdx].id, blue[blueIdx].id],
+          });
+        }
+        rounds.push({
+          roundNumber: r + 1,
+          type: 'cross',
+          durationMinutes: 6,
+          rooms,
+        });
+      }
+
+      // Final round: 3 same-team rooms reusing Room 1, 2, 3
+      rounds.push({
+        roundNumber: N + 1,
+        type: 'same_team',
+        durationMinutes: 12,
+        rooms: [
+          {
+            roomNumber: 1,
+            labelZh: '第 1 小房間（台灣紅隊集合）',
+            labelJa: 'ルーム 1（台湾レッドチーム）',
+            memberIds: red.map((p) => p.id),
+          },
+          {
+            roomNumber: 2,
+            labelZh: '第 2 小房間（台灣藍隊集合）',
+            labelJa: 'ルーム 2（台湾ブルーチーム）',
+            memberIds: blue.map((p) => p.id),
+          },
+          {
+            roomNumber: 3,
+            labelZh: '第 3 小房間（日本隊集合）',
+            labelJa: 'ルーム 3（日本チーム）',
+            memberIds: jp.map((p) => p.id),
+          },
+        ],
+      });
+
+      return {
+        mode: 'perfect',
+        teams: {
+          jp: jp.map((p) => p.id),
+          red: red.map((p) => p.id),
+          blue: blue.map((p) => p.id),
+        },
+        rounds,
+      };
+    }
+
+    // Flexible fallback for arbitrary headcounts
+    const numRooms = Math.max(1, Math.min(5, jp.length || Math.ceil(players.length / 3)));
+    const crossRoundsCount = Math.max(1, Math.min(5, numRooms));
+    const halfTw = Math.ceil(tw.length / 2);
+    const red = tw.slice(0, halfTw);
+    const blue = tw.slice(halfTw);
+
+    const metCount = new Map();
+    const getMet = (a, b) => metCount.get(pairKey(a, b)) || 0;
+    const recordRoom = (ids) => {
+      for (let i = 0; i < ids.length; i++) {
+        for (let j = i + 1; j < ids.length; j++) {
+          const k = pairKey(ids[i], ids[j]);
+          metCount.set(k, (metCount.get(k) || 0) + 1);
+        }
+      }
+    };
+
+    const rounds = [];
+    for (let r = 0; r < crossRoundsCount; r++) {
+      const rooms = Array.from({ length: numRooms }, (_, idx) => ({
+        roomNumber: idx + 1,
+        labelZh: `第 ${idx + 1} 小房間`,
+        labelJa: `ルーム ${idx + 1}`,
+        memberIds: [],
+      }));
+
+      jp.forEach((p, idx) => {
+        rooms[idx % numRooms].memberIds.push(p.id);
+      });
+
+      const twOrder = randomize ? shuffle(tw) : [...tw];
+      for (const person of twOrder) {
+        let bestRoomIdx = 0;
+        let bestScore = Infinity;
+        for (let idx = 0; idx < numRooms; idx++) {
+          const members = rooms[idx].memberIds;
+          let overlap = 0;
+          for (const m of members) overlap += getMet(person.id, m) * 10;
+          const score = members.length * 100 + overlap;
+          if (score < bestScore) {
+            bestScore = score;
+            bestRoomIdx = idx;
+          }
+        }
+        rooms[bestRoomIdx].memberIds.push(person.id);
+      }
+
+      rooms.forEach((rm) => recordRoom(rm.memberIds));
+      rounds.push({
+        roundNumber: r + 1,
+        type: 'cross',
+        durationMinutes: 6,
+        rooms,
+      });
+    }
+
+    const finalRooms = [];
+    if (red.length > 0) {
+      finalRooms.push({
+        roomNumber: 1,
+        labelZh: '第 1 小房間（台灣紅隊集合）',
+        labelJa: 'ルーム 1（台湾レッドチーム）',
+        memberIds: red.map((p) => p.id),
+      });
+    }
+    if (blue.length > 0) {
+      finalRooms.push({
+        roomNumber: 2,
+        labelZh: '第 2 小房間（台灣藍隊集合）',
+        labelJa: 'ルーム 2（台湾ブルーチーム）',
+        memberIds: blue.map((p) => p.id),
+      });
+    }
+    if (jp.length > 0) {
+      finalRooms.push({
+        roomNumber: 3,
+        labelZh: '第 3 小房間（日本隊集合）',
+        labelJa: 'ルーム 3（日本チーム）',
+        memberIds: jp.map((p) => p.id),
+      });
+    }
+    if (finalRooms.length > 0) {
+      rounds.push({
+        roundNumber: crossRoundsCount + 1,
+        type: 'same_team',
+        durationMinutes: 12,
+        rooms: finalRooms,
+      });
+    }
+
+    return {
+      mode: 'flexible',
+      teams: {
+        jp: jp.map((p) => p.id),
+        red: red.map((p) => p.id),
+        blue: blue.map((p) => p.id),
+      },
+      rounds,
+    };
+  }
+
+  return { generateSchedule, pairKey, normalizeQuestionText };
+});
+
+</script>
+  <script>
+/**
+ * Real-time Data Layer powered by Firebase Realtime Database (WebSocket, <50ms latency, 0 cold start).
+ * Automatically falls back to localStorage + BroadcastChannel when firebase-config.js still has placeholder values,
+ * so you can test Host + multiple Player tabs locally before connecting Firebase!
+ */
+(function () {
+  const ROOM_KEY = window.EVENT_ROOM_KEY || 'twjp_jan7_2027';
+  const LOCAL_KEY = `twjp_local_state_${ROOM_KEY}`;
+
+  function makeId(prefix = 'id') {
+    return `${prefix}_${Math.random().toString(36).slice(2, 8)}${Date.now().toString(36).slice(-3)}`;
+  }
+
+  function isFirebaseConfigured() {
+    const cfg = window.FIREBASE_CONFIG;
+    return Boolean(
+      typeof firebase !== 'undefined' &&
+      cfg &&
+      cfg.apiKey &&
+      cfg.databaseURL &&
+      !String(cfg.apiKey).includes('YOUR_') &&
+      !String(cfg.databaseURL).includes('YOUR_')
+    );
+  }
+
+  function createEmptyRawState() {
+    return {
+      eventTitle: '台日交流破冰＆搶答派對 🇹🇼🤝🇯🇵',
+      stage: 'lobby', // lobby | breakout | collect | quiz | finished
+      meetLinks: {
+        main: '',
+        rooms: { 1: '', 2: '', 3: '', 4: '', 5: '' },
+      },
+      playersMap: {}, // keyed by playerId to prevent concurrent write conflicts
+      schedule: null,
+      currentRoundIndex: 0,
+      autoAdvanceRounds: true,
+      roomEntered: {}, // { [roundNumber]: { [playerId]: true } }
+      timer: {
+        running: false,
+        endsAt: null,
+        remainingSec: 360,
+        durationSec: 360,
+      },
+      questionsMap: {}, // keyed by questionId
+      maxQuizQuestions: 15,
+      quiz: {
+        phase: 'idle', // idle | spinning | buzzing | answering | revealed
+        currentQuestionId: null,
+        spinStartedAt: null,
+        spinDurationMs: 4200,
+        unlockAt: null,
+        spinSeed: 0,
+        buzzer: null, // { winnerId, timestamp } — updated via atomic transaction()!
+        excludedBuzzers: {}, // { [playerId]: true }
+        buzzerResult: null,
+        buttonAnswers: {}, // { [playerId]: string[] }
+        lastScoreDelta: {}, // { [playerId]: number }
+        askedCount: 0,
+      },
+    };
+  }
+
+  /**
+   * Normalizes Firebase raw object (where empty maps/arrays may be omitted) into clean UI state.
+   */
+  function normalizeState(raw) {
+    const base = createEmptyRawState();
+    const s = raw ? { ...base, ...raw } : base;
+
+    const meetLinks = {
+      main: (s.meetLinks && s.meetLinks.main) || '',
+      rooms: {
+        1: (s.meetLinks && s.meetLinks.rooms && s.meetLinks.rooms[1]) || '',
+        2: (s.meetLinks && s.meetLinks.rooms && s.meetLinks.rooms[2]) || '',
+        3: (s.meetLinks && s.meetLinks.rooms && s.meetLinks.rooms[3]) || '',
+        4: (s.meetLinks && s.meetLinks.rooms && s.meetLinks.rooms[4]) || '',
+        5: (s.meetLinks && s.meetLinks.rooms && s.meetLinks.rooms[5]) || '',
+      },
+    };
+
+    const players = Object.values(s.playersMap || {})
+      .filter(Boolean)
+      .map((p) => ({
+        id: p.id,
+        name: p.name || '',
+        country: p.country === 'JP' ? 'JP' : 'TW',
+        score: Number(p.score) || 0,
+        memoTrue: p.memoTrue || '',
+        memoFalse: p.memoFalse || '',
+        joinedAt: Number(p.joinedAt) || 0,
+      }))
+      .sort((a, b) => a.joinedAt - b.joinedAt);
+
+    const questions = Object.values(s.questionsMap || {})
+      .filter(Boolean)
+      .map((q) => {
+        const answerIds = Array.isArray(q.answerIds)
+          ? q.answerIds.filter(Boolean)
+          : Object.values(q.answerIds || {}).filter(Boolean);
+        const submittedBy = Array.isArray(q.submittedBy)
+          ? q.submittedBy.filter(Boolean)
+          : Object.values(q.submittedBy || {}).filter(Boolean);
+        return {
+          id: q.id,
+          text: q.text || '',
+          answerIds,
+          answerCount: answerIds.length,
+          submittedBy,
+          used: Boolean(q.used),
+          orderAsked: q.orderAsked || null,
+          createdAt: Number(q.createdAt) || 0,
+        };
+      })
+      .sort((a, b) => a.createdAt - b.createdAt);
+
+    const roomEnteredByRound = {};
+    for (const [roundKey, map] of Object.entries(s.roomEntered || {})) {
+      roomEnteredByRound[roundKey] = Object.keys(map || {}).filter((k) => map[k]);
+    }
+
+    const rawQz = s.quiz || base.quiz;
+    const buttonAnswers = {};
+    for (const [pid, val] of Object.entries(rawQz.buttonAnswers || {})) {
+      buttonAnswers[pid] = Array.isArray(val) ? val : Object.values(val || {});
+    }
+
+    const buzzerWinnerId = (rawQz.buzzer && rawQz.buzzer.winnerId) || null;
+    const quiz = {
+      phase: rawQz.phase || 'idle',
+      currentQuestionId: rawQz.currentQuestionId || null,
+      spinStartedAt: rawQz.spinStartedAt || null,
+      spinDurationMs: Number(rawQz.spinDurationMs) || 4200,
+      unlockAt: rawQz.unlockAt || null,
+      spinSeed: Number(rawQz.spinSeed) || 0,
+      buzzerWinnerId,
+      buzzerTimestamp: (rawQz.buzzer && rawQz.buzzer.timestamp) || null,
+      excludedBuzzerIds: Object.keys(rawQz.excludedBuzzers || {}).filter((k) => rawQz.excludedBuzzers[k]),
+      buzzerResult: rawQz.buzzerResult || null,
+      buttonAnswers,
+      lastScoreDelta: rawQz.lastScoreDelta || {},
+      askedCount: Number(rawQz.askedCount) || 0,
+    };
+
+    // Normalize schedule rounds (ensure memberIds arrays exist)
+    let schedule = null;
+    if (s.schedule && s.schedule.rounds) {
+      const roundsArr = Array.isArray(s.schedule.rounds)
+        ? s.schedule.rounds
+        : Object.values(s.schedule.rounds);
+      schedule = {
+        mode: s.schedule.mode || 'flexible',
+        teams: {
+          jp: (s.schedule.teams && s.schedule.teams.jp) || [],
+          red: (s.schedule.teams && s.schedule.teams.red) || [],
+          blue: (s.schedule.teams && s.schedule.teams.blue) || [],
+        },
+        rounds: roundsArr.map((r) => ({
+          ...r,
+          rooms: (Array.isArray(r.rooms) ? r.rooms : Object.values(r.rooms || {})).map((rm) => ({
+            ...rm,
+            memberIds: Array.isArray(rm.memberIds) ? rm.memberIds : Object.values(rm.memberIds || {}),
+          })),
+        })),
+      };
+    }
+
+    return {
+      eventTitle: s.eventTitle || base.eventTitle,
+      stage: s.stage || 'lobby',
+      meetLinks,
+      players,
+      schedule,
+      currentRoundIndex: Number(s.currentRoundIndex) || 0,
+      autoAdvanceRounds: s.autoAdvanceRounds !== false,
+      roomEnteredByRound,
+      timer: {
+        running: Boolean(s.timer && s.timer.running),
+        endsAt: (s.timer && s.timer.endsAt) || null,
+        remainingSec: Number((s.timer && s.timer.remainingSec) ?? 360),
+        durationSec: Number((s.timer && s.timer.durationSec) ?? 360),
+      },
+      questions,
+      maxQuizQuestions: Number(s.maxQuizQuestions) || 15,
+      quiz,
+    };
+  }
+
+  // ---- Backend Adapter: Firebase vs Local Preview ----
+  const useFirebase = isFirebaseConfigured();
+  let fbDb = null;
+  let roomRef = null;
+  let serverOffsetMs = 0;
+  let latestRaw = createEmptyRawState();
+  let latestState = normalizeState(latestRaw);
+  const listeners = new Set();
+  let bc = null;
+
+  function notify() {
+    latestState = normalizeState(latestRaw);
+    for (const fn of listeners) {
+      try {
+        fn(latestState);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  }
+
+  if (useFirebase) {
+    if (!firebase.apps.length) {
+      firebase.initializeApp(window.FIREBASE_CONFIG);
+    }
+    fbDb = firebase.database();
+    roomRef = fbDb.ref(`rooms/${ROOM_KEY}`);
+
+    // Sync exact server clock offset from Google servers
+    fbDb.ref('.info/serverTimeOffset').on('value', (snap) => {
+      serverOffsetMs = Number(snap.val()) || 0;
+    });
+
+    // Real-time WebSocket subscription
+    roomRef.on('value', (snap) => {
+      const val = snap.val();
+      if (!val) {
+        latestRaw = createEmptyRawState();
+      } else {
+        latestRaw = val;
+      }
+      notify();
+    });
+  } else {
+    // Local multi-tab preview fallback using localStorage + BroadcastChannel
+    try {
+      const saved = localStorage.getItem(LOCAL_KEY);
+      if (saved) latestRaw = JSON.parse(saved);
+    } catch (_) {}
+    latestState = normalizeState(latestRaw);
+
+    if (typeof BroadcastChannel !== 'undefined') {
+      bc = new BroadcastChannel(LOCAL_KEY);
+      bc.onmessage = (ev) => {
+        if (ev.data) {
+          latestRaw = ev.data;
+          notify();
+        }
+      };
+    }
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === LOCAL_KEY && ev.newValue) {
+        try {
+          latestRaw = JSON.parse(ev.newValue);
+          notify();
+        } catch (_) {}
+      }
+    });
+  }
+
+  function saveLocal() {
+    localStorage.setItem(LOCAL_KEY, JSON.stringify(latestRaw));
+    if (bc) bc.postMessage(latestRaw);
+    notify();
+  }
+
+  function getByPath(obj, pathStr) {
+    if (!pathStr) return obj;
+    return pathStr.split('/').reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : null), obj);
+  }
+
+  function setByPath(obj, pathStr, val) {
+    if (!pathStr) {
+      latestRaw = val;
+      return;
+    }
+    const parts = pathStr.split('/');
+    let cur = obj;
+    for (let i = 0; i < parts.length - 1; i++) {
+      if (!cur[parts[i]] || typeof cur[parts[i]] !== 'object') cur[parts[i]] = {};
+      cur = cur[parts[i]];
+    }
+    const last = parts[parts.length - 1];
+    if (val === null) delete cur[last];
+    else cur[last] = val;
+  }
+
+  async function dbSet(subPath, value) {
+    if (useFirebase) {
+      await (subPath ? roomRef.child(subPath) : roomRef).set(value);
+    } else {
+      setByPath(latestRaw, subPath, value);
+      saveLocal();
+    }
+  }
+
+  async function dbUpdate(subPath, updates) {
+    if (useFirebase) {
+      await (subPath ? roomRef.child(subPath) : roomRef).update(updates);
+    } else {
+      const target = subPath ? getByPath(latestRaw, subPath) || {} : latestRaw;
+      if (subPath && !getByPath(latestRaw, subPath)) setByPath(latestRaw, subPath, target);
+      for (const [k, v] of Object.entries(updates)) {
+        if (k.includes('/')) {
+          setByPath(target, k, v);
+        } else if (v === null) {
+          delete target[k];
+        } else {
+          target[k] = v;
+        }
+      }
+      saveLocal();
+    }
+  }
+
+  async function dbTransaction(subPath, updater) {
+    if (useFirebase) {
+      const res = await roomRef.child(subPath).transaction(updater);
+      return { committed: res.committed, value: res.snapshot.val() };
+    } else {
+      const current = getByPath(latestRaw, subPath);
+      const next = updater(current ? JSON.parse(JSON.stringify(current)) : null);
+      if (next === undefined) {
+        return { committed: false, value: current };
+      }
+      setByPath(latestRaw, subPath, next);
+      saveLocal();
+      return { committed: true, value: next };
+    }
+  }
+
+  function serverNow() {
+    return Date.now() + serverOffsetMs;
+  }
+
+  // ---- High-level Game API ----
+  const GameDB = {
+    isFirebaseMode: () => useFirebase,
+    serverNow,
+    getState: () => latestState,
+    subscribe(fn) {
+      listeners.add(fn);
+      fn(latestState);
+      return () => listeners.delete(fn);
+    },
+
+    // ---- Player actions ----
+    async joinPlayer({ name, country }) {
+      const cleanName = String(name || '').trim().slice(0, 30);
+      if (!cleanName) throw new Error('請輸入名字 / 名前を入力してください');
+      const cleanCountry = country === 'JP' ? 'JP' : 'TW';
+
+      // Reuse existing player with same name
+      const existing = latestState.players.find(
+        (p) => p.name.toLowerCase() === cleanName.toLowerCase()
+      );
+      if (existing) {
+        await dbUpdate(`playersMap/${existing.id}`, { country: cleanCountry });
+        return { ...existing, country: cleanCountry };
+      }
+
+      const player = {
+        id: makeId('p'),
+        name: cleanName,
+        country: cleanCountry,
+        score: 0,
+        memoTrue: '',
+        memoFalse: '',
+        joinedAt: serverNow(),
+      };
+      await dbSet(`playersMap/${player.id}`, player);
+      return player;
+    },
+
+    async updatePlayerMemo(playerId, { memoTrue, memoFalse }) {
+      await dbUpdate(`playersMap/${playerId}`, {
+        memoTrue: String(memoTrue || '').slice(0, 200),
+        memoFalse: String(memoFalse || '').slice(0, 200),
+      });
+    },
+
+    async markEnteredRoom(playerId, roundNumber) {
+      await dbSet(`roomEntered/${roundNumber}/${playerId}`, true);
+    },
+
+    async submitQuestion({ playerId, text, answerIds }) {
+      const cleanText = String(text || '').trim().slice(0, 160);
+      if (!cleanText) throw new Error('請輸入題目內容');
+
+      const validIds = [...new Set((answerIds || []).filter((id) =>
+        latestState.players.some((p) => p.id === id)
+      ))];
+      if (validIds.length === 0) throw new Error('請至少選擇一位人名作為答案');
+
+      const norm = window.Pairing.normalizeQuestionText(cleanText);
+      let merged = false;
+
+      // Atomic transaction on questionsMap so simultaneous identical submissions auto-merge cleanly!
+      await dbTransaction('questionsMap', (map) => {
+        const current = map || {};
+        const list = Object.values(current).filter(Boolean);
+
+        // 1. Check for identical normalized question text -> auto-merge answers!
+        const same = list.find(
+          (q) => window.Pairing.normalizeQuestionText(q.text) === norm
+        );
+        if (same) {
+          const prevAns = Array.isArray(same.answerIds) ? same.answerIds : Object.values(same.answerIds || {});
+          const prevSub = Array.isArray(same.submittedBy) ? same.submittedBy : Object.values(same.submittedBy || {});
+          same.answerIds = [...new Set([...prevAns, ...validIds])];
+          same.submittedBy = playerId ? [...new Set([...prevSub, playerId])] : prevSub;
+          current[same.id] = same;
+          merged = true;
+          return current;
+        }
+
+        // 2. If player updates their own previous solo question
+        if (playerId) {
+          const prevSolo = list.find((q) => {
+            const subs = Array.isArray(q.submittedBy) ? q.submittedBy : Object.values(q.submittedBy || {});
+            return subs.length === 1 && subs[0] === playerId && !q.used;
+          });
+          if (prevSolo) {
+            prevSolo.text = cleanText;
+            prevSolo.answerIds = validIds;
+            current[prevSolo.id] = prevSolo;
+            merged = false;
+            return current;
+          }
+        }
+
+        // 3. Create new question
+        const q = {
+          id: makeId('q'),
+          text: cleanText,
+          answerIds: validIds,
+          submittedBy: playerId ? [playerId] : [],
+          used: false,
+          orderAsked: null,
+          createdAt: serverNow(),
+        };
+        current[q.id] = q;
+        merged = false;
+        return current;
+      });
+
+      return { merged };
+    },
+
+    /**
+     * Atomic first-come-first-served buzzer!
+     * Allows buzzing once quiz.phase === 'buzzing' OR spin animation has reached unlockAt.
+     */
+    async buzz(playerId) {
+      const qz = latestState.quiz;
+      const now = serverNow();
+      const canBuzzNow =
+        latestState.stage === 'quiz' &&
+        (qz.phase === 'buzzing' || (qz.phase === 'spinning' && qz.unlockAt && now >= qz.unlockAt));
+
+      if (!canBuzzNow) {
+        return { won: false, reason: 'not_open' };
+      }
+      if (qz.excludedBuzzerIds.includes(playerId)) {
+        return { won: false, reason: 'excluded' };
+      }
+
+      const res = await dbTransaction('quiz/buzzer', (current) => {
+        if (current && current.winnerId) {
+          return undefined; // Someone already won! Abort transaction.
+        }
+        return {
+          winnerId: playerId,
+          timestamp: useFirebase ? firebase.database.ServerValue.TIMESTAMP : now,
+        };
+      });
+
+      if (res.committed && res.value && res.value.winnerId === playerId) {
+        await dbUpdate('quiz', { phase: 'answering' });
+        return { won: true, winnerId: playerId };
+      }
+      return { won: false, reason: 'already_buzzed', winnerId: res.value && res.value.winnerId };
+    },
+
+    async submitButtonAnswer(playerId, selectedIds) {
+      const qz = latestState.quiz;
+      if (latestState.stage !== 'quiz' || !['buzzing', 'answering'].includes(qz.phase)) {
+        throw new Error('目前尚未開放按鈕作答');
+      }
+      if (qz.buzzerWinnerId === playerId) {
+        throw new Error('你已搶到鈴，請開麥克風口頭回答！');
+      }
+      const q = latestState.questions.find((item) => item.id === qz.currentQuestionId);
+      if (!q) throw new Error('找不到目前題目');
+      if (selectedIds.length !== q.answerCount) {
+        throw new Error(`本題需要選擇 ${q.answerCount} 位人名`);
+      }
+      await dbSet(`quiz/buttonAnswers/${playerId}`, selectedIds);
+    },
+
+    // ---- Host actions ----
+    async saveMeetLinks({ eventTitle, main, rooms }) {
+      const updates = {};
+      if (eventTitle && eventTitle.trim()) updates.eventTitle = eventTitle.trim().slice(0, 80);
+      updates['meetLinks/main'] = String(main || '').trim();
+      for (let i = 1; i <= 5; i++) {
+        updates[`meetLinks/rooms/${i}`] = String((rooms && rooms[i]) || '').trim();
+      }
+      await dbUpdate('', updates);
+    },
+
+    async removePlayer(playerId) {
+      await dbSet(`playersMap/${playerId}`, null);
+    },
+
+    async setStage(stage) {
+      if (stage === 'breakout' && !latestState.schedule && latestState.players.length >= 2) {
+        await this.generateSchedule({ randomize: true, goBreakout: true });
+        return;
+      }
+      const updates = { stage };
+      if (stage === 'quiz') {
+        updates.quiz = {
+          ...createEmptyRawState().quiz,
+          askedCount: latestState.quiz.askedCount || 0,
+        };
+      }
+      await dbUpdate('', updates);
+    },
+
+    async generateSchedule({ randomize = true, goBreakout = false } = {}) {
+      if (latestState.players.length < 2) {
+        throw new Error('至少需要 2 位參與者才能分組');
+      }
+      const schedule = window.Pairing.generateSchedule(latestState.players, { randomize });
+      const firstSec = (schedule.rounds[0] ? schedule.rounds[0].durationMinutes : 6) * 60;
+      const updates = {
+        schedule,
+        currentRoundIndex: 0,
+        roomEntered: null,
+        timer: {
+          running: false,
+          endsAt: null,
+          remainingSec: firstSec,
+          durationSec: firstSec,
+        },
+      };
+      if (goBreakout) updates.stage = 'breakout';
+      await dbUpdate('', updates);
+    },
+
+    async setRound(roundIndex, autoStartWithBuffer = false) {
+      if (!latestState.schedule) return;
+      const idx = Math.max(0, Math.min(latestState.schedule.rounds.length - 1, Number(roundIndex)));
+      const round = latestState.schedule.rounds[idx];
+      const sec = round.durationMinutes * 60 + (autoStartWithBuffer ? 30 : 0);
+      const now = serverNow();
+      await dbUpdate('', {
+        currentRoundIndex: idx,
+        timer: {
+          running: autoStartWithBuffer,
+          endsAt: autoStartWithBuffer ? now + sec * 1000 : null,
+          remainingSec: sec,
+          durationSec: sec,
+        },
+      });
+    },
+
+    async setAutoAdvance(enabled) {
+      await dbSet('autoAdvanceRounds', Boolean(enabled));
+    },
+
+    async controlTimer({ action, seconds }) {
+      const t = latestState.timer;
+      const now = serverNow();
+      if (action === 'start') {
+        const rem = typeof seconds === 'number' && seconds > 0 ? seconds : t.remainingSec || t.durationSec;
+        await dbSet('timer', {
+          running: true,
+          remainingSec: rem,
+          durationSec: t.durationSec || rem,
+          endsAt: now + rem * 1000,
+        });
+      } else if (action === 'pause') {
+        const rem = t.running && t.endsAt ? Math.max(0, Math.ceil((t.endsAt - now) / 1000)) : t.remainingSec;
+        await dbSet('timer', {
+          running: false,
+          remainingSec: rem,
+          durationSec: t.durationSec,
+          endsAt: null,
+        });
+      } else if (action === 'reset') {
+        const sec = typeof seconds === 'number' && seconds > 0 ? seconds : t.durationSec;
+        await dbSet('timer', {
+          running: false,
+          remainingSec: sec,
+          durationSec: sec,
+          endsAt: null,
+        });
+      }
+    },
+
+    async mergeQuestions({ questionIds, mergedText }) {
+      if (!Array.isArray(questionIds) || questionIds.length < 2) {
+        throw new Error('請選擇至少 2 個題目進行合併');
+      }
+      await dbTransaction('questionsMap', (map) => {
+        const current = map || {};
+        const targets = questionIds.map((id) => current[id]).filter(Boolean);
+        if (targets.length < 2) return undefined;
+
+        const combinedAnswers = [...new Set(targets.flatMap((q) =>
+          Array.isArray(q.answerIds) ? q.answerIds : Object.values(q.answerIds || {})
+        ))];
+        const combinedSubmitters = [...new Set(targets.flatMap((q) =>
+          Array.isArray(q.submittedBy) ? q.submittedBy : Object.values(q.submittedBy || {})
+        ))];
+        const primary = targets[0];
+        primary.text = String(mergedText || primary.text).trim().slice(0, 160);
+        primary.answerIds = combinedAnswers;
+        primary.submittedBy = combinedSubmitters;
+        primary.used = targets.every((q) => q.used);
+        current[primary.id] = primary;
+
+        targets.slice(1).forEach((t) => {
+          delete current[t.id];
+        });
+        return current;
+      });
+    },
+
+    async deleteQuestion(questionId) {
+      await dbSet(`questionsMap/${questionId}`, null);
+    },
+
+    async spinRoulette({ durationMs = 4200 } = {}) {
+      if (latestState.quiz.askedCount >= latestState.maxQuizQuestions) {
+        throw new Error(`已完成全部 ${latestState.maxQuizQuestions} 題！`);
+      }
+      const available = latestState.questions.filter((q) => !q.used);
+      if (available.length === 0) throw new Error('沒有剩餘題目可抽了！');
+
+      const chosen = available[Math.floor(Math.random() * available.length)];
+      const now = serverNow();
+      const spinMs = Math.max(1500, Math.min(8000, Number(durationMs) || 4200));
+
+      await dbUpdate('', {
+        stage: 'quiz',
+        quiz: {
+          phase: 'spinning',
+          currentQuestionId: chosen.id,
+          spinStartedAt: now,
+          spinDurationMs: spinMs,
+          unlockAt: now + spinMs,
+          spinSeed: Math.floor(Math.random() * 100000),
+          buzzer: null,
+          excludedBuzzers: null,
+          buzzerResult: null,
+          buttonAnswers: null,
+          lastScoreDelta: null,
+          askedCount: latestState.quiz.askedCount,
+        },
+      });
+      return { chosen, spinMs };
+    },
+
+    async unlockBuzzerAfterSpin(questionId) {
+      if (
+        latestState.stage === 'quiz' &&
+        latestState.quiz.phase === 'spinning' &&
+        latestState.quiz.currentQuestionId === questionId
+      ) {
+        await dbSet('quiz/phase', 'buzzing');
+      }
+    },
+
+    async reopenBuzzer() {
+      const winnerId = latestState.quiz.buzzerWinnerId;
+      const updates = {
+        phase: 'buzzing',
+        buzzer: null,
+      };
+      if (winnerId) {
+        updates[`excludedBuzzers/${winnerId}`] = true;
+      }
+      await dbUpdate('quiz', updates);
+    },
+
+    async judgeAndReveal(verdict) {
+      const qz = latestState.quiz;
+      const q = latestState.questions.find((item) => item.id === qz.currentQuestionId);
+      if (!q) throw new Error('找不到目前題目');
+
+      const correctSet = [...q.answerIds].sort().join('|');
+      const deltas = {};
+      const updates = {};
+
+      // Buzzer winner gets +2 if correct
+      if (qz.buzzerWinnerId && verdict === 'correct') {
+        const w = latestState.players.find((p) => p.id === qz.buzzerWinnerId);
+        if (w) {
+          updates[`playersMap/${w.id}/score`] = w.score + 2;
+          deltas[w.id] = 2;
+        }
+      }
+
+      // Non-buzzer button players get +1 if exact match
+      for (const [pid, chosenIds] of Object.entries(qz.buttonAnswers || {})) {
+        if (pid === qz.buzzerWinnerId) continue;
+        const chosenSet = [...chosenIds].sort().join('|');
+        if (chosenSet === correctSet) {
+          const p = latestState.players.find((item) => item.id === pid);
+          if (p) {
+            updates[`playersMap/${p.id}/score`] = p.score + 1;
+            deltas[p.id] = 1;
+          }
+        }
+      }
+
+      const nextAskedCount = (qz.askedCount || 0) + 1;
+      updates[`questionsMap/${q.id}/used`] = true;
+      updates[`questionsMap/${q.id}/orderAsked`] = nextAskedCount;
+      updates['quiz/askedCount'] = nextAskedCount;
+      updates['quiz/buzzerResult'] = verdict;
+      updates['quiz/lastScoreDelta'] = Object.keys(deltas).length ? deltas : null;
+      updates['quiz/phase'] = 'revealed';
+
+      await dbUpdate('', updates);
+      return { deltas };
+    },
+
+    async resetQuizOnly() {
+      const updates = {
+        stage: 'quiz',
+        quiz: createEmptyRawState().quiz,
+      };
+      latestState.players.forEach((p) => {
+        updates[`playersMap/${p.id}/score`] = 0;
+      });
+      latestState.questions.forEach((q) => {
+        updates[`questionsMap/${q.id}/used`] = false;
+        updates[`questionsMap/${q.id}/orderAsked`] = null;
+      });
+      await dbUpdate('', updates);
+    },
+
+    async resetAll() {
+      await dbSet('', createEmptyRawState());
+    },
+
+    async loadDemoData() {
+      const keepLinks = latestState.meetLinks;
+      const fresh = createEmptyRawState();
+      fresh.meetLinks = {
+        main: keepLinks.main || 'https://meet.google.com/demo-main-room',
+        rooms: {
+          1: keepLinks.rooms[1] || 'https://meet.google.com/demo-room-01',
+          2: keepLinks.rooms[2] || 'https://meet.google.com/demo-room-02',
+          3: keepLinks.rooms[3] || 'https://meet.google.com/demo-room-03',
+          4: keepLinks.rooms[4] || 'https://meet.google.com/demo-room-04',
+          5: keepLinks.rooms[5] || 'https://meet.google.com/demo-room-05',
+        },
+      };
+
+      const jpNames = ['健太 (Kenta)', '美咲 (Misaki)', '蓮 (Ren)', '結衣 (Yui)', '翔太 (Shota)'];
+      const twNames = ['小明', '怡君', '冠宇', '雅婷', '柏翰', '佳穎', '承恩', '思涵', '宇軒', '品妍'];
+      const now = serverNow();
+
+      const jpPlayers = jpNames.map((name, idx) => ({
+        id: makeId('p'),
+        name,
+        country: 'JP',
+        score: 0,
+        memoTrue: '',
+        memoFalse: '',
+        joinedAt: now + idx,
+      }));
+      const twPlayers = twNames.map((name, idx) => ({
+        id: makeId('p'),
+        name,
+        country: 'TW',
+        score: 0,
+        memoTrue: '',
+        memoFalse: '',
+        joinedAt: now + 10 + idx,
+      }));
+
+      const allPlayers = [...jpPlayers, ...twPlayers];
+      allPlayers.forEach((p) => {
+        fresh.playersMap[p.id] = p;
+      });
+
+      fresh.schedule = window.Pairing.generateSchedule(allPlayers, { randomize: true });
+
+      const demoFacts = [
+        { player: jpPlayers[0], text: '我最喜歡吃拉麵，一週可以吃三次！我是誰？' },
+        { player: twPlayers[0], text: '我最喜歡吃拉麵，一週可以吃三次！我是誰？' }, // auto-merged duplicate!
+        { player: jpPlayers[1], text: '我從小學就開始學鋼琴，我是誰？' },
+        { player: jpPlayers[2], text: '我去過台灣三次，最愛夜市地瓜球！我是誰？' },
+        { player: jpPlayers[3], text: '我家養了兩隻柴犬，我是誰？' },
+        { player: jpPlayers[4], text: '我大學參加過熱音社打鼓，我是誰？' },
+        { player: twPlayers[1], text: '我每天早上一定要喝一杯冰美式，我是誰？' },
+        { player: twPlayers[2], text: '我會說一點點關西腔日文，我是誰？' },
+        { player: twPlayers[3], text: '我最喜歡的動漫是排球少年，我是誰？' },
+        { player: twPlayers[4], text: '我曾經一個人去北海道自助旅行，我是誰？' },
+        { player: twPlayers[5], text: '我很喜歡自己在家做甜點烤蛋糕，我是誰？' },
+        { player: twPlayers[6], text: '我高中是籃球校隊的控球後衛，我是誰？' },
+        { player: twPlayers[7], text: '我超怕吃香菜，連味道都不行！我是誰？' },
+        { player: twPlayers[8], text: '我收藏了超過 50 台模型車，我是誰？' },
+        { player: twPlayers[9], text: '我去年剛考到潛水執照，我是誰？' },
+      ];
+
+      // Build questionsMap with automatic duplicate merge
+      demoFacts.forEach((item, idx) => {
+        const norm = window.Pairing.normalizeQuestionText(item.text);
+        const existing = Object.values(fresh.questionsMap).find(
+          (q) => window.Pairing.normalizeQuestionText(q.text) === norm
+        );
+        if (existing) {
+          existing.answerIds.push(item.player.id);
+          existing.submittedBy.push(item.player.id);
+        } else {
+          const qId = makeId('q');
+          fresh.questionsMap[qId] = {
+            id: qId,
+            text: item.text,
+            answerIds: [item.player.id],
+            submittedBy: [item.player.id],
+            used: false,
+            orderAsked: null,
+            createdAt: now + idx,
+          };
+        }
+      });
+
+      await dbSet('', fresh);
+    },
+  };
+
+  window.GameDB = GameDB;
+})();
+
+</script>
+  <script>
+/**
+ * Zero-dependency Web Audio API sound synthesizer for roulette ticks, buzzer rings, and fanfares.
+ */
+(function () {
+  let ctx = null;
+  let enabled = localStorage.getItem('twjp_sound') !== 'off';
+
+  function ensureCtx() {
+    if (!enabled) return null;
+    if (!ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) ctx = new AudioCtx();
+    }
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    return ctx;
+  }
+
+  function tone(freq, duration, type = 'sine', gainVal = 0.16, delay = 0) {
+    const c = ensureCtx();
+    if (!c) return;
+    const now = c.currentTime + delay;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(gainVal, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(now);
+    osc.stop(now + duration);
+  }
+
+  window.SoundFX = {
+    isEnabled: () => enabled,
+    toggle() {
+      enabled = !enabled;
+      localStorage.setItem('twjp_sound', enabled ? 'on' : 'off');
+      if (enabled) this.tick();
+      return enabled;
+    },
+    tick() {
+      tone(880, 0.045, 'triangle', 0.12);
+    },
+    wheelLand() {
+      tone(523.25, 0.14, 'triangle', 0.18, 0);
+      tone(659.25, 0.14, 'triangle', 0.18, 0.1);
+      tone(783.99, 0.28, 'triangle', 0.22, 0.2);
+    },
+    buzzer() {
+      tone(1046.5, 0.18, 'square', 0.16, 0);
+      tone(1318.5, 0.35, 'square', 0.16, 0.12);
+    },
+    correct() {
+      tone(587.33, 0.12, 'sine', 0.2, 0);
+      tone(880, 0.28, 'sine', 0.22, 0.11);
+    },
+    wrong() {
+      tone(220, 0.22, 'sawtooth', 0.13, 0);
+      tone(175, 0.32, 'sawtooth', 0.13, 0.18);
+    },
+    timerDone() {
+      tone(740, 0.18, 'sine', 0.2, 0);
+      tone(740, 0.18, 'sine', 0.2, 0.25);
+      tone(987.77, 0.45, 'sine', 0.22, 0.5);
+    },
+  };
+})();
+
+</script>
+  <script>
+/**
+ * Synchronized HTML5 Canvas Russian Roulette Wheel.
+ * Draws all submitted questions as slices, dims already-used questions,
+ * and smoothly animates to the exact server-picked question.
+ */
+(function () {
+  const SLICE_COLORS = [
+    '#FF595E', '#FF924C', '#FFCA3A', '#8AC926', '#1982C4',
+    '#6A4C93', '#FF6B9D', '#00BBF9', '#00F5D4', '#F15BB5',
+    '#FB5607', '#3A86FF', '#8338EC', '#2EC4B6', '#E71D36',
+  ];
+
+  class RouletteWheel {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d');
+      this.questions = [];
+      this.angle = 0; // radians, pointer is at top (-PI/2)
+      this.animFrame = null;
+      this.activeSpinKey = null;
+      this.lastTickSlice = -1;
+    }
+
+    setQuestions(questions) {
+      this.questions = questions || [];
+      if (!this.animFrame) {
+        this.draw();
+      }
+    }
+
+    syncSpin({ spinKey, targetQuestionId, elapsedMs, durationMs }) {
+      if (!this.questions.length) {
+        this.draw();
+        return;
+      }
+      const targetIndex = this.questions.findIndex((q) => q.id === targetQuestionId);
+      if (targetIndex < 0) {
+        this.draw();
+        return;
+      }
+
+      const n = this.questions.length;
+      const sliceAngle = (Math.PI * 2) / n;
+      // Slice i center is at angle + i*sliceAngle + sliceAngle/2.
+      // Pointer is at -PI/2 (top). We want angle + targetIndex*sliceAngle + sliceAngle/2 == -PI/2 (mod 2PI).
+      const desiredMod = ((-Math.PI / 2 - (targetIndex * sliceAngle + sliceAngle / 2)) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+
+      if (elapsedMs >= durationMs) {
+        this.stopAnim();
+        this.angle = desiredMod;
+        this.activeSpinKey = spinKey;
+        this.draw(targetIndex);
+        return;
+      }
+
+      if (this.activeSpinKey === spinKey && this.animFrame) {
+        return; // already animating this exact spin
+      }
+
+      this.stopAnim();
+      this.activeSpinKey = spinKey;
+      const startAngle = ((this.angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const extraSpins = 6 * Math.PI * 2;
+      let delta = desiredMod - startAngle;
+      if (delta < 0) delta += Math.PI * 2;
+      const totalDelta = extraSpins + delta;
+
+      const localStart = performance.now() - Math.max(0, elapsedMs);
+      const tick = (now) => {
+        const t = Math.min(1, Math.max(0, (now - localStart) / durationMs));
+        // Cubic ease-out for satisfying deceleration
+        const eased = 1 - Math.pow(1 - t, 3.2);
+        this.angle = startAngle + totalDelta * eased;
+
+        // Play tick sound whenever pointer crosses a slice boundary
+        const pointerAngle = (((-Math.PI / 2 - this.angle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const currentSlice = Math.floor(pointerAngle / sliceAngle);
+        if (currentSlice !== this.lastTickSlice && t < 0.99) {
+          this.lastTickSlice = currentSlice;
+          if (window.SoundFX) window.SoundFX.tick();
+        }
+
+        this.draw(t >= 1 ? targetIndex : -1);
+
+        if (t < 1) {
+          this.animFrame = requestAnimationFrame(tick);
+        } else {
+          this.animFrame = null;
+          if (window.SoundFX) window.SoundFX.wheelLand();
+        }
+      };
+
+      this.animFrame = requestAnimationFrame(tick);
+    }
+
+    snapToQuestion(targetQuestionId) {
+      this.stopAnim();
+      const idx = this.questions.findIndex((q) => q.id === targetQuestionId);
+      if (idx >= 0 && this.questions.length > 0) {
+        const sliceAngle = (Math.PI * 2) / this.questions.length;
+        this.angle = ((-Math.PI / 2 - (idx * sliceAngle + sliceAngle / 2)) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        this.draw(idx);
+      } else {
+        this.draw();
+      }
+    }
+
+    stopAnim() {
+      if (this.animFrame) {
+        cancelAnimationFrame(this.animFrame);
+        this.animFrame = null;
+      }
+    }
+
+    draw(highlightIdx = -1) {
+      const ctx = this.ctx;
+      const size = this.canvas.width;
+      const cx = size / 2;
+      const cy = size / 2;
+      const r = size / 2 - 14;
+
+      ctx.clearRect(0, 0, size, size);
+
+      // Outer rim
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 8, 0, Math.PI * 2);
+      ctx.fillStyle = '#1b2234';
+      ctx.fill();
+
+      const items = this.questions;
+      if (!items.length) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = '#e7e1d8';
+        ctx.fill();
+        ctx.fillStyle = '#5f6b84';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('等待大家提交題目…', cx, cy);
+        return;
+      }
+
+      const sliceAngle = (Math.PI * 2) / items.length;
+
+      items.forEach((q, i) => {
+        const start = this.angle + i * sliceAngle;
+        const end = start + sliceAngle;
+        const baseColor = SLICE_COLORS[i % SLICE_COLORS.length];
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+
+        if (q.used && i !== highlightIdx) {
+          ctx.fillStyle = '#cbd5e1';
+        } else {
+          ctx.fillStyle = baseColor;
+        }
+        ctx.fill();
+
+        ctx.lineWidth = i === highlightIdx ? 5 : 2;
+        ctx.strokeStyle = i === highlightIdx ? '#ffffff' : 'rgba(255,255,255,0.85)';
+        ctx.stroke();
+
+        // Slice label
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + sliceAngle / 2);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = q.used && i !== highlightIdx ? '#64748b' : '#ffffff';
+        ctx.font = `800 ${items.length > 12 ? 15 : 17}px sans-serif`;
+
+        const label = `Q${i + 1}${q.answerCount > 1 ? ` (×${q.answerCount})` : ''}`;
+        ctx.fillText(label, r - 18, 0);
+        ctx.restore();
+      });
+
+      // Decorative pegs around rim
+      for (let i = 0; i < items.length; i++) {
+        const pegA = this.angle + i * sliceAngle;
+        const px = cx + Math.cos(pegA) * (r + 2);
+        const py = cy + Math.sin(pegA) * (r + 2);
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#fde68a';
+        ctx.fill();
+      }
+
+      // Center hub
+      ctx.beginPath();
+      ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#1b2234';
+      ctx.stroke();
+
+      ctx.fillStyle = '#1b2234';
+      ctx.font = '900 18px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('GO!', cx, cy);
+    }
+  }
+
+  window.RouletteWheel = RouletteWheel;
+})();
+
+</script>
+  <script>
+(function () {
+  let state = null;
+  let selectedMergeIds = new Set();
+  let peekVisible = false;
+  let lastBuzzerWinnerId = null;
+  let timerBeepedForEndsAt = null;
+  let autoAdvancedForEndsAt = null;
+  let spinUnlockTimer = null;
+
+  const roulette = new window.RouletteWheel(document.getElementById('rouletteCanvas'));
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function esc(str) {
+    return String(str || '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  }
+
+  function getPlayerById(id) {
+    return (state && state.players || []).find((p) => p.id === id) || null;
+  }
+
+  function playerLabelHtml(p, extra = '') {
+    if (!p) return '';
+    const flag = p.country === 'JP' ? '🇯🇵' : '🇹🇼';
+    return `<span class="member-chip">${flag} ${esc(p.name)}${extra}</span>`;
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  // Connection badge & join URL
+  function initMeta() {
+    const pill = document.getElementById('connStatusPill');
+    const notice = document.getElementById('localModeNotice');
+    if (window.GameDB.isFirebaseMode()) {
+      pill.textContent = '🟢 Firebase 零延遲連線中';
+      pill.className = 'badge badge-emerald';
+      notice.classList.add('hidden');
+    } else {
+      pill.textContent = '🧪 本機預覽模式';
+      pill.className = 'badge badge-amber';
+      notice.classList.remove('hidden');
+    }
+
+    const joinUrl = new URL('./player.html', window.location.href).href;
+    document.getElementById('joinUrlBox').value = joinUrl;
+  }
+
+  // ---- Render ----
+  function render() {
+    if (!state) return;
+    document.getElementById('hostEventTitle').textContent = state.eventTitle;
+
+    document.querySelectorAll('#stageStepper .step-pill').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.stage === state.stage);
+    });
+    document.querySelectorAll('.stage-section').forEach((sec) => {
+      sec.classList.toggle('hidden', sec.id !== `stage-${state.stage}`);
+    });
+
+    renderLobby();
+    renderBreakout();
+    renderCollect();
+    renderQuiz();
+    renderFinished();
+  }
+
+  let linksInitialized = false;
+  function renderLobby() {
+    if (!linksInitialized) {
+      document.getElementById('inputEventTitle').value = state.eventTitle || '';
+      document.getElementById('linkMain').value = state.meetLinks.main || '';
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`linkRoom${i}`).value = (state.meetLinks.rooms && state.meetLinks.rooms[i]) || '';
+      }
+      linksInitialized = true;
+    }
+
+    const tw = state.players.filter((p) => p.country === 'TW');
+    const jp = state.players.filter((p) => p.country === 'JP');
+    document.getElementById('countTw').textContent = `🇹🇼 台灣 ${tw.length}`;
+    document.getElementById('countJp').textContent = `🇯🇵 日本 ${jp.length}`;
+
+    const listEl = document.getElementById('lobbyPlayerList');
+    if (state.players.length === 0) {
+      listEl.innerHTML = `<span class="muted">目前尚未有人加入，可複製網址讓大家加入，或按右上角「⚡ 載入 15 人示範資料」測試！</span>`;
+    } else {
+      listEl.innerHTML = state.players
+        .map((p) => {
+          const flag = p.country === 'JP' ? '🇯🇵' : '🇹🇼';
+          return `<span class="member-chip">
+            ${flag} ${esc(p.name)}
+            <button data-remove-player="${p.id}" style="border:none;background:none;cursor:pointer;color:#b91c1c;font-weight:900;padding:0 2px;" title="移除">×</button>
+          </span>`;
+        })
+        .join('');
+    }
+  }
+
+  function renderBreakout() {
+    const sched = state.schedule;
+    const grid = document.getElementById('breakoutRoomsGrid');
+    const tabs = document.getElementById('roundTabs');
+    if (!sched) {
+      grid.innerHTML = `<div class="muted">尚未產生分組表，請先確認名單並點擊重新配對。</div>`;
+      tabs.innerHTML = '';
+      return;
+    }
+
+    const idx = Math.min(state.currentRoundIndex, sched.rounds.length - 1);
+    const round = sched.rounds[idx];
+    document.getElementById('roundHeading').textContent = `第 ${round.roundNumber} 輪 / 共 ${sched.rounds.length} 輪`;
+    document.getElementById('scheduleModeBadge').textContent =
+      sched.mode === 'perfect' ? '✨ 100% 零重複全員碰面排程' : '🔀 彈性最小重複排程';
+    document.getElementById('roundSubtitle').textContent =
+      round.type === 'same_team'
+        ? '🎉 最後一輪同母語 5 人組（重複使用 Room 1～3），把剩下還沒遇過的夥伴一次補齊！'
+        : '🌏 跨國 3 人組（1 日 + 2 台）：每人分享 2 件關於自己的事（1 真 1 假），猜哪個是錯的！';
+
+    tabs.innerHTML = sched.rounds
+      .map((r, i) => {
+        const cls = i === idx ? 'btn btn-blue btn-sm' : 'btn btn-ghost btn-sm';
+        const suffix = r.type === 'same_team' ? ' (5人補齊)' : '';
+        return `<button class="${cls}" data-round-idx="${i}">第 ${r.roundNumber} 輪${suffix}</button>`;
+      })
+      .join('');
+
+    const redSet = new Set((sched.teams && sched.teams.red) || []);
+    const blueSet = new Set((sched.teams && sched.teams.blue) || []);
+    const enteredSet = new Set(
+      (state.roomEnteredByRound && state.roomEnteredByRound[String(round.roundNumber)]) || []
+    );
+
+    const autoToggle = document.getElementById('autoAdvanceToggle');
+    if (autoToggle) autoToggle.checked = state.autoAdvanceRounds !== false;
+    const progressEl = document.getElementById('enteredProgressBadge');
+    if (progressEl) {
+      progressEl.textContent = `已點進房：${enteredSet.size} / ${state.players.length} 人`;
+    }
+
+    grid.innerHTML = round.rooms
+      .map((room) => {
+        const link = state.meetLinks.rooms && state.meetLinks.rooms[room.roomNumber];
+        const membersHtml = room.memberIds
+          .map((id) => {
+            const p = getPlayerById(id);
+            if (!p) return '';
+            let dot = '';
+            if (p.country === 'JP') dot = '🇯🇵';
+            else if (redSet.has(p.id)) dot = '🔴';
+            else if (blueSet.has(p.id)) dot = '🔵';
+            else dot = '🇹🇼';
+            const check = enteredSet.has(p.id) ? ' ✅' : '';
+            return `<span class="member-chip" style="${enteredSet.has(p.id) ? 'border-color:#10b981;background:#f0fdf4;' : ''}">${dot} ${esc(p.name)}${check}</span>`;
+          })
+          .join('');
+        return `
+          <div class="room-card">
+            <div class="between">
+              <strong>${esc(room.labelZh)}</strong>
+              <span class="badge badge-amber">${room.memberIds.length} 人</span>
+            </div>
+            <div class="member-list">${membersHtml}</div>
+            ${
+              link
+                ? `<a href="${esc(link)}" target="twjp_meet_window" class="btn btn-ghost btn-sm" style="margin-top:auto;">🎥 開啟 Room ${room.roomNumber} Meet</a>`
+                : `<span class="muted" style="font-size:0.8rem;margin-top:auto;">未設定 Room ${room.roomNumber} 連結</span>`
+            }
+          </div>
+        `;
+      })
+      .join('');
+
+    document.getElementById('nextRoundBtn').disabled = idx >= sched.rounds.length - 1;
+    updateTimerDisplay();
+  }
+
+  function renderCollect() {
+    const qs = state.questions || [];
+    document.getElementById('questionCountBadge').textContent = `已收 ${qs.length} 題`;
+
+    const submittedIds = new Set(qs.flatMap((q) => q.submittedBy));
+    const missing = state.players.filter((p) => !submittedIds.has(p.id));
+    const missEl = document.getElementById('missingSubmitters');
+    if (missing.length === 0 && state.players.length > 0) {
+      missEl.innerHTML = `<span class="badge badge-emerald">✅ 全員皆已提交題目！</span>`;
+    } else if (missing.length > 0) {
+      missEl.innerHTML = `尚未提交（${missing.length} 人）：` + missing.map((p) => esc(p.name)).join('、');
+    } else {
+      missEl.innerHTML = '';
+    }
+
+    for (const id of [...selectedMergeIds]) {
+      if (!qs.some((q) => q.id === id)) selectedMergeIds.delete(id);
+    }
+
+    const mergeBar = document.getElementById('mergeBar');
+    if (selectedMergeIds.size >= 2) {
+      mergeBar.classList.remove('hidden');
+      document.getElementById('mergeCountLabel').textContent = `已勾選 ${selectedMergeIds.size} 個相似題目準備合併（答案人名會自動合併）`;
+      const firstSelected = qs.find((q) => selectedMergeIds.has(q.id));
+      const mergeInput = document.getElementById('mergeTextInput');
+      if (!mergeInput.dataset.touched && firstSelected) {
+        mergeInput.value = firstSelected.text;
+      }
+    } else {
+      mergeBar.classList.add('hidden');
+      document.getElementById('mergeTextInput').dataset.touched = '';
+    }
+
+    const listEl = document.getElementById('questionsList');
+    if (qs.length === 0) {
+      listEl.innerHTML = `<div class="muted" style="text-align:center; padding:26px 0;">等待大家在手機輸入題目並送出…</div>`;
+      return;
+    }
+
+    listEl.innerHTML = qs
+      .map((q, i) => {
+        const checked = selectedMergeIds.has(q.id);
+        const answerNames = q.answerIds.map((id) => {
+          const p = getPlayerById(id);
+          return p ? `${p.country === 'JP' ? '🇯🇵' : '🇹🇼'} ${esc(p.name)}` : '?';
+        });
+        const multiBadge =
+          q.answerIds.length > 1
+            ? `<span class="badge badge-red">👥 複數答案（${q.answerIds.length} 人）</span>`
+            : `<span class="badge badge-emerald">1 人答案</span>`;
+        return `
+          <div class="q-item ${checked ? 'selected-merge' : ''} ${q.used ? 'used' : ''}">
+            <div style="display:flex; gap:12px; align-items:flex-start; flex:1;">
+              <input type="checkbox" data-merge-check="${q.id}" ${checked ? 'checked' : ''} style="width:20px;height:20px;margin-top:3px;cursor:pointer;" />
+              <div style="flex:1;">
+                <div class="row" style="margin-bottom:4px;">
+                  <strong>Q${i + 1}. ${esc(q.text)}</strong>
+                  ${multiBadge}
+                  ${q.used ? '<span class="badge badge-amber">已抽過</span>' : ''}
+                </div>
+                <div class="muted" style="font-size:0.88rem;">答案：${answerNames.join('、')}</div>
+              </div>
+            </div>
+            <button class="btn btn-danger btn-sm" data-del-q="${q.id}">刪除</button>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function renderQuiz() {
+    const qz = state.quiz;
+    const qs = state.questions || [];
+    const maxQ = Math.min(state.maxQuizQuestions, qs.length || state.maxQuizQuestions);
+
+    document.getElementById('quizProgressBadge').textContent = `已完成 ${qz.askedCount} / ${maxQ} 題`;
+
+    roulette.setQuestions(qs);
+    const currentQ = qs.find((q) => q.id === qz.currentQuestionId) || null;
+
+    if (qz.phase === 'spinning' && currentQ) {
+      const elapsed = window.GameDB.serverNow() - qz.spinStartedAt;
+      roulette.syncSpin({
+        spinKey: `${qz.spinStartedAt}_${qz.spinSeed}`,
+        targetQuestionId: currentQ.id,
+        elapsedMs: elapsed,
+        durationMs: qz.spinDurationMs,
+      });
+    } else if (currentQ && ['buzzing', 'answering', 'revealed'].includes(qz.phase)) {
+      roulette.snapToQuestion(currentQ.id);
+    }
+
+    if (qz.buzzerWinnerId && qz.buzzerWinnerId !== lastBuzzerWinnerId) {
+      window.SoundFX.buzzer();
+    }
+    lastBuzzerWinnerId = qz.buzzerWinnerId;
+
+    const hasUnused = qs.some((q) => !q.used) && qz.askedCount < state.maxQuizQuestions;
+    const canSpin = hasUnused && ['idle', 'revealed'].includes(qz.phase);
+    const spinBtn = document.getElementById('spinBtn');
+    spinBtn.disabled = !canSpin;
+    if (!hasUnused && ['idle', 'revealed'].includes(qz.phase)) {
+      spinBtn.textContent = '🎉 全部題目皆已抽完！請看最終排行';
+    } else if (qz.phase === 'spinning') {
+      spinBtn.textContent = '🎡 輪盤轉動中…';
+    } else {
+      spinBtn.textContent = '🎰 轉動俄羅斯輪盤（停下後自動開放搶答）';
+    }
+
+    const qOrderEl = document.getElementById('hostQuestionOrder');
+    const qMultiEl = document.getElementById('hostMultiAnswerBadge');
+    const qTextEl = document.getElementById('hostQuestionText');
+
+    if (!currentQ || qz.phase === 'idle') {
+      qOrderEl.textContent = '準備抽題';
+      qMultiEl.classList.add('hidden');
+      qTextEl.textContent = '按下左側「轉動俄羅斯輪盤」抽出下一題！';
+    } else if (qz.phase === 'spinning') {
+      qOrderEl.textContent = `第 ${qz.askedCount + 1} 題抽選中…`;
+      qMultiEl.classList.add('hidden');
+      qTextEl.textContent = '🎡 俄羅斯輪盤旋轉中… 準備搶答！';
+      peekVisible = false;
+    } else {
+      qOrderEl.textContent = `第 ${qz.phase === 'revealed' ? qz.askedCount : qz.askedCount + 1} 題`;
+      if (currentQ.answerIds.length > 1) {
+        qMultiEl.textContent = `⚠️ 本題共有 ${currentQ.answerIds.length} 位答案！`;
+        qMultiEl.classList.remove('hidden');
+      } else {
+        qMultiEl.classList.add('hidden');
+      }
+      qTextEl.textContent = currentQ.text;
+    }
+
+    const banner = document.getElementById('hostBuzzerBanner');
+    banner.className = 'buzzer-banner hidden';
+    if (qz.phase === 'buzzing') {
+      banner.className = 'buzzer-banner open';
+      banner.textContent = '🔔 搶答鈴已自動解鎖！等待第一位搶到鈴的人…';
+    } else if (qz.phase === 'answering') {
+      const winner = getPlayerById(qz.buzzerWinnerId);
+      banner.className = 'buzzer-banner winner';
+      banner.textContent = `🎤 ${winner ? winner.name : '有人'} 搶到鈴了！請開麥克風回答！`;
+    } else if (qz.phase === 'revealed') {
+      banner.className = 'buzzer-banner revealed';
+      if (qz.buzzerWinnerId) {
+        const winner = getPlayerById(qz.buzzerWinnerId);
+        banner.textContent =
+          qz.buzzerResult === 'correct'
+            ? `✅ ${winner ? winner.name : ''} 搶鈴答對獲得 +2 分！`
+            : `❌ ${winner ? winner.name : ''} 搶鈴答錯（0 分），已結算其他人手機作答！`;
+      } else {
+        banner.textContent = '📣 已公布解答並結算手機按鈕得分！';
+      }
+    }
+
+    const judgeCard = document.getElementById('hostJudgeCard');
+    const withWinner = document.getElementById('judgeWithWinnerControls');
+    const noWinner = document.getElementById('judgeNoWinnerControls');
+    const peekBox = document.getElementById('peekAnswerBox');
+
+    if (currentQ && ['buzzing', 'answering'].includes(qz.phase)) {
+      judgeCard.classList.remove('hidden');
+      const totalOthers = Math.max(0, state.players.length - (qz.buzzerWinnerId ? 1 : 0));
+      const answeredCount = Object.keys(qz.buttonAnswers || {}).length;
+      document.getElementById('buttonAnswerProgress').textContent = `手機按鈕作答：${answeredCount} / ${totalOthers} 人`;
+
+      const ansNames = currentQ.answerIds
+        .map((id) => {
+          const p = getPlayerById(id);
+          return p ? p.name : '?';
+        })
+        .join('、');
+      peekBox.textContent = `🔒 參考答案：${ansNames}`;
+      peekBox.classList.toggle('hidden', !peekVisible);
+
+      withWinner.classList.toggle('hidden', qz.phase !== 'answering');
+      noWinner.classList.toggle('hidden', qz.phase !== 'buzzing');
+    } else {
+      judgeCard.classList.add('hidden');
+      peekBox.classList.add('hidden');
+      peekVisible = false;
+    }
+
+    const revealCard = document.getElementById('hostRevealCard');
+    if (qz.phase === 'revealed' && currentQ) {
+      revealCard.classList.remove('hidden');
+      document.getElementById('hostRevealNames').innerHTML = currentQ.answerIds
+        .map((id) => playerLabelHtml(getPlayerById(id)))
+        .join('');
+      const entries = Object.entries(qz.lastScoreDelta || {});
+      if (entries.length === 0) {
+        document.getElementById('hostRevealDeltas').textContent = '本題無人得分 😅';
+      } else {
+        document.getElementById('hostRevealDeltas').innerHTML =
+          '本題得分名單：' +
+          entries
+            .map(([pid, pts]) => {
+              const p = getPlayerById(pid);
+              return `<strong>${esc(p ? p.name : '?')} (+${pts})</strong>`;
+            })
+            .join('、');
+      }
+    } else {
+      revealCard.classList.add('hidden');
+    }
+
+    renderScoreboardInto(document.getElementById('hostMiniScoreboard'), 15);
+  }
+
+  function renderFinished() {
+    renderScoreboardInto(document.getElementById('finalScoreboard'), 50);
+  }
+
+  function renderScoreboardInto(container, limit) {
+    const sorted = [...(state.players || [])].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+    if (sorted.length === 0) {
+      container.innerHTML = '<div class="muted">尚無參與者</div>';
+      return;
+    }
+    const medals = ['🥇', '🥈', '🥉'];
+    container.innerHTML = sorted
+      .slice(0, limit)
+      .map((p, idx) => {
+        const topCls = idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : '';
+        const flag = p.country === 'JP' ? '🇯🇵' : '🇹🇼';
+        const delta = state.quiz && state.quiz.phase === 'revealed' && state.quiz.lastScoreDelta[p.id];
+        return `
+          <div class="score-row ${topCls}">
+            <div class="row">
+              <span class="rank-num">${medals[idx] || `#${idx + 1}`}</span>
+              <span>${flag} ${esc(p.name)}</span>
+              ${delta ? `<span class="badge badge-emerald">+${delta}</span>` : ''}
+            </div>
+            <span class="score-pts">${p.score} 分</span>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  // ---- Countdown & Auto-Advance ----
+  function updateTimerDisplay() {
+    if (!state || !state.timer) return;
+    const t = state.timer;
+    let rem = t.remainingSec;
+    if (t.running && t.endsAt) {
+      rem = Math.max(0, Math.ceil((t.endsAt - window.GameDB.serverNow()) / 1000));
+      if (rem === 0 && timerBeepedForEndsAt !== t.endsAt) {
+        timerBeepedForEndsAt = t.endsAt;
+        window.SoundFX.timerDone();
+        showToast('⏰ 本輪時間到！');
+      }
+      if (
+        rem === 0 &&
+        state.stage === 'breakout' &&
+        state.autoAdvanceRounds &&
+        autoAdvancedForEndsAt !== t.endsAt &&
+        state.schedule
+      ) {
+        autoAdvancedForEndsAt = t.endsAt;
+        const nextIdx = state.currentRoundIndex + 1;
+        if (nextIdx < state.schedule.rounds.length) {
+          window.GameDB.setRound(nextIdx, true);
+          showToast(`🤖 已自動切換到第 ${nextIdx + 1} 輪（含 30 秒換房緩衝）！`);
+        } else {
+          window.GameDB.setStage('collect');
+          showToast('🎉 6 輪全數結束！已自動切換至「回大房間收集題目」！');
+        }
+      }
+    }
+    const el = document.getElementById('hostTimerDisplay');
+    el.textContent = formatTime(rem);
+    el.classList.toggle('urgent', t.running && rem <= 30 && rem > 0);
+  }
+  setInterval(updateTimerDisplay, 250);
+
+  // ---- Event Listeners ----
+  document.getElementById('soundBtn').addEventListener('click', (e) => {
+    const on = window.SoundFX.toggle();
+    e.target.textContent = on ? '🔊 音效開' : '🔇 音效關';
+  });
+
+  document.getElementById('stageStepper').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-stage]');
+    if (!btn) return;
+    try {
+      await window.GameDB.setStage(btn.dataset.stage);
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById('saveLinksBtn').addEventListener('click', async () => {
+    try {
+      await window.GameDB.saveMeetLinks({
+        eventTitle: document.getElementById('inputEventTitle').value,
+        main: document.getElementById('linkMain').value,
+        rooms: {
+          1: document.getElementById('linkRoom1').value,
+          2: document.getElementById('linkRoom2').value,
+          3: document.getElementById('linkRoom3').value,
+          4: document.getElementById('linkRoom4').value,
+          5: document.getElementById('linkRoom5').value,
+        },
+      });
+      showToast('✅ Google Meet 連結已儲存並即時同步！');
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById('copyJoinUrlBtn').addEventListener('click', async () => {
+    const url = document.getElementById('joinUrlBox').value;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('📋 已複製參與者網址！');
+    } catch {
+      document.getElementById('joinUrlBox').select();
+      document.execCommand('copy');
+      showToast('📋 已複製參與者網址！');
+    }
+  });
+
+  document.getElementById('manualAddBtn').addEventListener('click', async () => {
+    const input = document.getElementById('manualName');
+    const name = input.value.trim();
+    if (!name) return;
+    try {
+      await window.GameDB.joinPlayer({
+        name,
+        country: document.getElementById('manualCountry').value,
+      });
+      input.value = '';
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById('lobbyPlayerList').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-remove-player]');
+    if (!btn) return;
+    await window.GameDB.removePlayer(btn.dataset.removePlayer);
+  });
+
+  document.getElementById('startBreakoutBtn').addEventListener('click', async () => {
+    try {
+      await window.GameDB.generateSchedule({ randomize: true, goBreakout: true });
+      showToast('🚀 已產生 6 輪零重複分組表！');
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById('roundTabs').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-round-idx]');
+    if (!btn) return;
+    await window.GameDB.setRound(Number(btn.dataset.roundIdx), false);
+  });
+
+  document.getElementById('nextRoundBtn').addEventListener('click', async () => {
+    if (!state || !state.schedule) return;
+    await window.GameDB.setRound(state.currentRoundIndex + 1, false);
+  });
+
+  document.getElementById('reshuffleBtn').addEventListener('click', async () => {
+    if (!confirm('要重新隨機配對 6 輪分組表嗎？')) return;
+    await window.GameDB.generateSchedule({ randomize: true, goBreakout: false });
+    showToast('🔀 已重新隨機配對！');
+  });
+
+  document.getElementById('timerStartBtn').addEventListener('click', () => window.GameDB.controlTimer({ action: 'start' }));
+  document.getElementById('timerPauseBtn').addEventListener('click', () => window.GameDB.controlTimer({ action: 'pause' }));
+  document.getElementById('autoAdvanceToggle').addEventListener('change', async (e) => {
+    await window.GameDB.setAutoAdvance(e.target.checked);
+    showToast(e.target.checked ? '🤖 已開啟自動倒數換輪（免手動按下一輪）' : '🖐️ 已切換為手動換輪模式');
+  });
+  document.querySelectorAll('.preset-timer').forEach((btn) => {
+    btn.addEventListener('click', () =>
+      window.GameDB.controlTimer({ action: 'reset', seconds: Number(btn.dataset.sec) })
+    );
+  });
+
+  document.getElementById('goCollectBtn').addEventListener('click', () => window.GameDB.setStage('collect'));
+
+  document.getElementById('questionsList').addEventListener('change', (e) => {
+    const cb = e.target.closest('[data-merge-check]');
+    if (!cb) return;
+    if (cb.checked) selectedMergeIds.add(cb.dataset.mergeCheck);
+    else selectedMergeIds.delete(cb.dataset.mergeCheck);
+    renderCollect();
+  });
+
+  document.getElementById('questionsList').addEventListener('click', async (e) => {
+    const del = e.target.closest('[data-del-q]');
+    if (!del) return;
+    if (!confirm('確定要刪除這個題目嗎？')) return;
+    await window.GameDB.deleteQuestion(del.dataset.delQ);
+  });
+
+  document.getElementById('mergeTextInput').addEventListener('input', (e) => {
+    e.target.dataset.touched = '1';
+  });
+
+  document.getElementById('clearMergeBtn').addEventListener('click', () => {
+    selectedMergeIds.clear();
+    renderCollect();
+  });
+
+  document.getElementById('confirmMergeBtn').addEventListener('click', async () => {
+    const ids = [...selectedMergeIds];
+    const mergedText = document.getElementById('mergeTextInput').value.trim();
+    try {
+      await window.GameDB.mergeQuestions({ questionIds: ids, mergedText });
+      selectedMergeIds.clear();
+      showToast('🔗 已合併為複數答案題目！');
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById('goQuizBtn').addEventListener('click', async () => {
+    if (!state.questions.length) {
+      showToast('還沒有任何題目喔！');
+      return;
+    }
+    await window.GameDB.setStage('quiz');
+  });
+
+  document.getElementById('spinBtn').addEventListener('click', async () => {
+    try {
+      peekVisible = false;
+      clearTimeout(spinUnlockTimer);
+      const { chosen, spinMs } = await window.GameDB.spinRoulette({ durationMs: 4200 });
+      spinUnlockTimer = setTimeout(() => {
+        window.GameDB.unlockBuzzerAfterSpin(chosen.id);
+      }, spinMs);
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById('peekAnswerBtn').addEventListener('click', () => {
+    peekVisible = !peekVisible;
+    document.getElementById('peekAnswerBox').classList.toggle('hidden', !peekVisible);
+  });
+
+  document.getElementById('judgeCorrectBtn').addEventListener('click', async () => {
+    window.SoundFX.correct();
+    await window.GameDB.judgeAndReveal('correct');
+  });
+
+  document.getElementById('judgeWrongBtn').addEventListener('click', async () => {
+    window.SoundFX.wrong();
+    await window.GameDB.judgeAndReveal('wrong');
+  });
+
+  document.getElementById('reopenBuzzBtn').addEventListener('click', async () => {
+    window.SoundFX.wrong();
+    await window.GameDB.reopenBuzzer();
+    showToast('🔄 已重新開放其他人搶答！');
+  });
+
+  document.getElementById('revealNoBuzzBtn').addEventListener('click', async () => {
+    window.SoundFX.correct();
+    await window.GameDB.judgeAndReveal('none');
+  });
+
+  document.getElementById('finishQuizBtn').addEventListener('click', () => window.GameDB.setStage('finished'));
+
+  document.getElementById('resetQuizBtn').addEventListener('click', async () => {
+    if (!confirm('要重置所有人的搶答分數並重新抽題嗎？（名單與題目會保留）')) return;
+    await window.GameDB.resetQuizOnly();
+    showToast('🔄 已重置搶答進度！');
+  });
+
+  document.getElementById('demoBtn').addEventListener('click', async () => {
+    if (!confirm('載入 5 位日本＋10 位台灣示範名單與 15 個示範題目（含 1 組自動合併重複題）？')) return;
+    linksInitialized = false;
+    await window.GameDB.loadDemoData();
+    showToast('⚡ 已載入 15 人示範資料！可直接點「🚀 自動排 6 輪」或切到「④ 俄羅斯輪盤」測試！');
+  });
+
+  document.getElementById('resetAllBtn').addEventListener('click', async () => {
+    if (!confirm('確定要清空全部名單、題目與分數重新開始嗎？')) return;
+    linksInitialized = false;
+    await window.GameDB.resetAll();
+    showToast('🗑️ 已清空全部資料！');
+  });
+
+  initMeta();
+  window.GameDB.subscribe((next) => {
+    state = next;
+    render();
+  });
+})();
+
+</script>
+</body>
+</html>
