@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台日交流破冰＆搶答派對</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🇹🇼🤝🇯🇵 <span id="brandTitle">台日交流破冰＆搶答派對</span></div>
+    <div class="topbar-actions">
+      <button id="langBtn" class="btn btn-ghost btn-sm">日本語</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="heroTitle">台日交流破冰＆搶答派對 🎡</h1>
+      <p class="muted" id="heroSub">Google Meet 自動零重複分組 × 俄羅斯輪盤手機零延遲搶答</p>
+    </section>
+
+    <div class="role-cards">
+      <a href="./player.html" class="role-card">
+        <div class="role-icon">📱</div>
+        <h2 id="playerTitle" style="margin:0;">我是參與者（手機／電腦加入）</h2>
+        <p id="playerDesc" class="muted" style="margin:0;">輸入名字與國籍、一鍵進分組 Meet、送出題目＆參加手機搶答！</p>
+        <span class="btn btn-primary btn-lg btn-block" id="playerCta">進入</span>
+      </a>
+
+      <a href="./host.html" class="role-card">
+        <div class="role-icon">🖥️</div>
+        <h2 id="hostTitle" style="margin:0;">我是主持人（大螢幕控制台）</h2>
+        <p id="hostDesc" class="muted" style="margin:0;">設定 Google Meet 連結、管理 6 輪零重複分組、操作俄羅斯輪盤與計分板。</p>
+        <span class="btn btn-blue btn-lg btn-block" id="hostCta">進入</span>
+      </a>
+    </div>
+  </main>
+
+  <script src="./js/i18n.js"></script>
+  <script>
+    function applyLang() {
+      document.getElementById('langBtn').textContent = t('langSwitch');
+      document.getElementById('brandTitle').textContent = t('appTitle');
+      document.getElementById('heroTitle').textContent = t('appTitle') + ' 🎡';
+      document.getElementById('playerTitle').textContent = t('joinAsPlayer');
+      document.getElementById('playerDesc').textContent = t('joinAsPlayerDesc');
+      document.getElementById('playerCta').textContent = t('enterNow') + ' →';
+      document.getElementById('hostTitle').textContent = t('openHost');
+      document.getElementById('hostDesc').textContent = t('openHostDesc');
+      document.getElementById('hostCta').textContent = t('enterNow') + ' →';
+    }
+    document.getElementById('langBtn').addEventListener('click', () => {
+      setLang(getLang() === 'zh' ? 'ja' : 'zh');
+      applyLang();
+    });
+    applyLang();
+  </script>
+</body>
+</html>
